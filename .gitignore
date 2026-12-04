@@ -1,0 +1,9 @@
+# 测试产物
+tools/e2e-out/
+tools/e2e-out-run.log
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.zip
+node_modules/

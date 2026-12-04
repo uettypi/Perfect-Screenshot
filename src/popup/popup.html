@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完美截图</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>完美截图</h1>
+        <p class="sub">从内到外展开全部滚动容器</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="card">
+    <label class="row">
+      <span class="k">模式</span>
+      <select id="mode">
+        <option value="auto">自动（展开优先，失败回退拼接）</option>
+        <option value="expand">展开模式（质量最高）</option>
+        <option value="scroll">滚动拼接（虚拟列表友好）</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span class="k">输出倍率</span>
+      <select id="scale">
+        <option value="auto">跟随屏幕（自动）</option>
+        <option value="3">3×</option>
+        <option value="2">2×</option>
+        <option value="1.5">1.5×</option>
+        <option value="1">1×</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span class="k">格式</span>
+      <select id="format">
+        <option value="png">PNG（无损）</option>
+        <option value="jpeg">JPEG（体积小）</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card">
+    <label class="row switch">
+      <span class="k">懒加载巡视</span>
+      <input type="checkbox" id="lazyTour">
+    </label>
+    <label class="row switch" title="overflow:hidden 的裁切容器也一并展开">
+      <span class="k">强力展开（含裁切容器）</span>
+      <input type="checkbox" id="aggressive">
+    </label>
+    <label class="row switch" title="同时展开横向滚动 / 超宽内容">
+      <span class="k">包含横向内容</span>
+      <input type="checkbox" id="horizontal">
+    </label>
+    <label class="row switch">
+      <span class="k">展开 &lt;details&gt;</span>
+      <input type="checkbox" id="openDetails">
+    </label>
+    <label class="row switch" title="关闭后截图结束会自动还原页面原状">
+      <span class="k">保留展开状态（不还原）</span>
+      <input type="checkbox" id="keepExpanded">
+    </label>
+    <label class="row switch">
+      <span class="k">自动保存文件</span>
+      <input type="checkbox" id="autoSave">
+    </label>
+    <label class="row switch">
+      <span class="k">完成后打开预览页</span>
+      <input type="checkbox" id="autoOpenViewer">
+    </label>
+  </section>
+
+  <button id="go" class="go" disabled>
+    <span class="go-ico">◉</span>
+    <span class="go-txt">截取整页全部内容</span>
+    <kbd id="shortcut" hidden></kbd>
+  </button>
+
+  <div id="status" class="status" data-phase="idle">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <p id="status-text" role="status">就绪</p>
+  </div>
+
+  <footer class="foot">
+    <button id="open-viewer" class="link">打开结果列表</button>
+    <span class="sep">·</span>
+    <a class="link" href="https://developer.chrome.com/docs/extensions/reference/api/debugger" target="_blank" rel="noreferrer">为什么会出现调试提示条？</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

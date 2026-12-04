@@ -1,0 +1,21 @@
+{
+  "name": "perfect-screenshot",
+  "version": "1.1.0",
+  "license": "GPL-3.0-only",
+  "author": "uettypi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uettypi/perfect-screenshot.git"
+  },
+  "private": true,
+  "description": "Chrome 扩展：从内到外展开页面上每一个滚动容器与内嵌框架，一次性截取全部内容",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/e2e.mjs",
+    "icons": "python tools/make_icons.py",
+    "verify": "python tools/verify-image.py tools/e2e-out/expand.png"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

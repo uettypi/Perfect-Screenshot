@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>测试页 · outer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: #f4f6fa; color: #111; }
+  .fixed-head {
+    position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 99;
+    background: #11203a; color: #fff; display: flex; align-items: center; padding: 0 16px;
+    font-weight: 600; letter-spacing: .5px;
+  }
+  .wrap { padding: 72px 16px 16px; }
+  h2 { margin: 22px 0 8px; font-size: 15px; }
+  .panel { height: 420px; overflow: auto; background: #fff; border: 1px solid #cfd6e4; border-radius: 8px; }
+  .block { height: 420px; padding: 12px; border-bottom: 1px solid #e3e8f0; }
+  .inner { height: 180px; overflow: auto; background: #eef3fb; border: 1px solid #c9d6ea; margin-top: 8px; }
+  .iblock { height: 180px; padding: 10px; }
+  .clip { height: 150px; overflow: hidden; background: #fff5e8; border: 1px solid #f0d9b5; padding: 10px; }
+  .clip > div { height: 620px; background: linear-gradient(#ffd9a0, #ffb454); }
+  .cv { content-visibility: auto; contain-intrinsic-size: 800px; height: 800px; background: #e8ffe9; border: 1px solid #b6e3ba; padding: 12px; }
+  iframe.frame { width: 100%; height: 320px; border: 1px solid #cfd6e4; border-radius: 8px; background: #fff; }
+  .tail { height: 2600px; background: repeating-linear-gradient(180deg,#ffffff,#ffffff 40px,#f0f3f9 40px,#f0f3f9 80px); border: 1px solid #dbe2ee; margin-top: 12px; }
+  .marker { padding: 10px; background: #d93025; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="fixed-head">FIXED HEADER（截图里应该只出现一次）</div>
+
+  <div class="wrap">
+    <h2>① 内层滚动容器（420px，内容 3 屏 = 1260px）</h2>
+    <div class="panel" id="panel">
+      <div class="block">
+        PANEL-BLOCK-1
+        <div class="inner" id="inner">
+          <div class="iblock">INNER-BLOCK-1</div>
+          <div class="iblock">INNER-BLOCK-2</div>
+          <div class="iblock" style="background:#b3d7ff">INNER-BLOCK-3（默认在滚动区外）</div>
+        </div>
+      </div>
+      <div class="block" style="background:#f7faff">PANEL-BLOCK-2</div>
+      <div class="block" style="background:#eef6ff">PANEL-BLOCK-3（默认在滚动区外）</div>
+    </div>
+
+    <h2>② overflow:hidden 的裁切容器（150px，内容 620px）</h2>
+    <div class="clip"><div>CLIP-CONTENT（只有顶部 150px 可见）</div></div>
+
+    <h2>③ content-visibility:auto 区块（800px）</h2>
+    <div class="cv">CV-SECTION-CONTENT</div>
+    <details id="closed-details"><summary>折叠面板</summary>截图后应恢复关闭</details>
+    <details open id="open-details"><summary>已打开的面板</summary>截图后应保持打开</details>
+    <img id="lazy-image" width="1" height="1" loading="lazy" alt=""
+         data-src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==">
+
+    <h2>④ 跨域 iframe（同源策略不同：localhost vs 127.0.0.1）</h2>
+    <iframe class="frame" id="frame" src="__INNER__"></iframe>
+
+    <h2>⑤ 长尾内容</h2>
+    <div class="tail"></div>
+    <div class="marker">BOTTOM-MARKER（这一行必须出现在截图最底部）</div>
+  </div>
+</body>
+</html>

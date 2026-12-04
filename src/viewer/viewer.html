@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>完美截图 · 结果</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="side-top">
+      <div class="logo"><span class="dot"></span><b>完美截图</b></div>
+      <button id="refresh" class="mini" title="刷新">⟳</button>
+    </div>
+    <div id="list" class="list"></div>
+    <div class="side-foot">
+      <span id="count">0 张</span>
+      <button id="clear" class="mini danger" title="清空全部">清空</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="bar">
+      <div class="meta" id="meta" role="status">未选择截图</div>
+      <div class="tools">
+        <button id="zoom-out" class="mini" title="缩小">−</button>
+        <span id="zoom-label" class="zoom">—</span>
+        <button id="zoom-in" class="mini" title="放大">＋</button>
+        <button id="fit" class="mini" title="适应宽度">适应</button>
+        <span class="spacer"></span>
+        <button id="copy" class="btn">复制</button>
+        <button id="download" class="btn">下载</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="empty" id="empty">
+        <h2>还没有截图</h2>
+        <p>点开工具栏里的「完美截图」图标，或按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>。</p>
+      </div>
+      <img id="shot" alt="截图" hidden>
+    </div>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

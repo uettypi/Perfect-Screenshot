@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>测试页 · inner frame</title>
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, sans-serif; }
+  .head { position: sticky; top: 0; background: #223; color: #fff; padding: 6px 10px; }
+  .scroll { height: 260px; overflow: auto; }
+  .row { height: 200px; padding: 10px; border-bottom: 1px solid #ddd; }
+</style>
+</head>
+<body>
+  <div class="head">IFRAME-HEADER（sticky）</div>
+  <div class="scroll" id="fscroll">
+    <div class="row" style="background:#f0f8ff">IFRAME-ROW-1</div>
+    <div class="row" style="background:#e8f4ff">IFRAME-ROW-2</div>
+    <div class="row" style="background:#4dd2ff">IFRAME-ROW-3（默认在 iframe 滚动区外）</div>
+  </div>
+</body>
+</html>
