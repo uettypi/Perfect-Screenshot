@@ -168,4 +168,4 @@ npm run icons           # 重新生成图标（需要 Pillow）
 
 ## 9. 许可证
 
-Copyright © 2026 uettypi。本项目按 GNU 通用公共许可证第 3 版（仅此版本，`GPL-3.0-only`）授权。许可证全文见 [LICENSE](LICENSE)。
+Copyright © 2026 uettypi。本项目按 GNU 通用公共许可证第 3 版或自由软件基金会发布的任何后续版本（`GPL-3.0-or-later`）授权。许可证全文见 [LICENSE](LICENSE)。
